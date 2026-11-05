@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginSection" class="login-page">
+        <div class="login-card">
+            <div class="logo">S</div>
+            <h1>StudyHub</h1>
+            <p class="subtitle">Admin Control Panel</p>
+
+            <form id="loginForm">
+                <label>Username</label>
+                <input type="text" id="username"
+                    placeholder="Enter admin username" required>
+
+                <label>Password</label>
+                <input type="password" id="password"
+                    placeholder="Enter password" required>
+
+                <button type="submit" id="loginBtn">
+                    Login to Dashboard
+                </button>
+
+                <p id="loginMessage"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="dashboardSection" class="dashboard hidden">
+
+        <aside class="sidebar">
+            <div class="brand">StudyHub <span>Admin</span></div>
+
+            <nav>
+                <a href="#overview">Dashboard</a>
+                <a href="#upload">Upload Papers</a>
+                <a href="#papers">Manage Papers</a>
+            </nav>
+
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p>Welcome to StudyHub Administration</p>
+                </div>
+                <span class="admin-badge">Administrator</span>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section id="overview">
+                <div class="stat-card">
+                    <p>Total Question Papers</p>
+                    <h2 id="totalPapers">0</h2>
+                </div>
+            </section>
+
+            <!-- UPLOAD FORM -->
+            <section id="upload" class="panel">
+                <h2>Upload Question Paper</h2>
+                <p class="section-description">
+                    Add a new previous year question paper.
+                </p>
+
+                <form id="uploadForm">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label>Course Year</label>
+                            <select id="courseYear" required>
+                                <option value="">Select Year</option>
+                                <option value="FY">First Year (FY)</option>
+                                <option value="SY">Second Year (SY)</option>
+                                <option value="TY">Third Year (TY)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Semester</label>
+                            <select id="semester" required>
+                                <option value="">Select Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Subject Name</label>
+                            <input type="text" id="subject"
+                                placeholder="Enter subject name" required>
+                        </div>
+
+                        <div>
+                            <label>Exam Year</label>
+                            <input type="number" id="examYear"
+                                placeholder="Example: 2025"
+                                min="2000" max="2100" required>
+                        </div>
+
+                    </div>
+
+                    <div class="file-area">
+                        <label>Upload PDF File</label>
+                        <input type="file" id="paperFile"
+                            accept=".pdf,application/pdf" required>
+                        <small>PDF only. Maximum size: 15 MB.</small>
+                    </div>
+
+                    <button type="submit" id="uploadBtn">
+                        Upload Question Paper
+                    </button>
+
+                    <p id="uploadMessage"></p>
+                </form>
+            </section>
+
+            <!-- PAPERS LIST -->
+            <section id="papers" class="panel">
+                <div class="papers-heading">
+                    <div>
+                        <h2>Uploaded Question Papers</h2>
+                        <p class="section-description">
+                            View all uploaded papers.
+                        </p>
+                    </div>
+
+                    <button type="button" id="refreshBtn"
+                        class="refresh-btn">Refresh</button>
+                </div>
+
+                <div id="papersList" class="papers-list">
+                    Loading papers...
+                </div>
+            </section>
+
+        </main>
+    </section>
+
+    <script src="admin.js"></script>
+</body>
+</html>
