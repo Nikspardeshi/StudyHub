@@ -9,26 +9,39 @@ require("dotenv").config();
 
 const app = express();
 
-// Middleware
+// ======================================
+// MIDDLEWARE
+// ======================================
+
 app.use(cors());
 app.use(express.json());
 
-// Import Routes
+// ======================================
+// IMPORT ROUTES
+// ======================================
+
 const questionPaperRoutes = require("./routes/questionPaperRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 
-// Question Paper API
-app.use("/api/question-papers", questionPaperRoutes);
+// ======================================
+// API ROUTES
+// ======================================
 
-// Admin API
+app.use("/api/question-papers", questionPaperRoutes);
 app.use("/api/admin", adminRoutes);
 
-// Home Route
+// ======================================
+// HOME ROUTE
+// ======================================
+
 app.get("/", (req, res) => {
     res.send("StudyHub Backend is Running!");
 });
 
-// API Test Route
+// ======================================
+// API TEST ROUTE
+// ======================================
+
 app.get("/api/test", (req, res) => {
     res.json({
         message: "StudyHub API is working!",
@@ -36,16 +49,52 @@ app.get("/api/test", (req, res) => {
     });
 });
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => {
-        console.log("MongoDB Connected Successfully!");
-    })
-    .catch((error) => {
-        console.log("MongoDB Error:", error.message);
-    });
+// ======================================
+// MONGODB CONNECTION
+// ======================================
 
-// Server Port
+let dbConnectionPromise = null;
+
+async function connectDB() {
+    if (mongoose.connection.readyState === 1) {
+        return;
+    }
+
+    if (!dbConnectionPromise) {
+        dbConnectionPromise = mongoose.connect(
+            process.env.MONGO_URI,
+            {
+                serverSelectionTimeoutMS: 15000
+            }
+        ).then(() => {
+            console.log("MongoDB Connected Successfully!");
+        }).catch((error) => {
+            dbConnectionPromise = null;
+            console.error("MongoDB Connection Error:", error.message);
+            throw error;
+        });
+    }
+
+    await dbConnectionPromise;
+}
+
+// Ensure database is connected before API requests
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        res.status(503).json({
+            message: "Database connection failed",
+            error: error.message
+        });
+    }
+});
+
+// ======================================
+// SERVER START
+// ======================================
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
