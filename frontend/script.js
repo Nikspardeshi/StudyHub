@@ -1,6 +1,6 @@
 
-const API_URL = "http://127.0.0.1:5000/api";
-const BACKEND_URL = "http://127.0.0.1:5000";
+const API_URL = "https://study-backend-rose.vercel.app/api";
+const BACKEND_URL = "https://study-backend-rose.vercel.app";
 
 let selectedYear = "";
 let selectedSemester = "";
@@ -91,7 +91,6 @@ async function selectSemester(semester) {
 
         const data = await response.json();
 
-        // Handle array or object API response
         allPapers = Array.isArray(data)
             ? data
             : (data.papers || data.questionPapers || []);
@@ -100,7 +99,6 @@ async function selectSemester(semester) {
             throw new Error("Invalid question paper data received.");
         }
 
-        // Filter selected course year and semester
         allPapers = allPapers.filter(function(paper) {
             const courseYear = paper.courseYear || paper.year;
 
@@ -136,14 +134,12 @@ async function selectSemester(semester) {
 
 function getPDFUrl(paper) {
 
-    // New backend uses GridFS fileId
     const fileId = paper.fileId || paper.file_id;
 
     if (fileId) {
         return `${API_URL}/question-papers/file/${encodeURIComponent(fileId)}`;
     }
 
-    // Support older backend fileUrl format
     if (typeof paper.fileUrl === "string" && paper.fileUrl.trim()) {
         const url = new URL(paper.fileUrl, BACKEND_URL);
 
