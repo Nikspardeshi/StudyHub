@@ -1,7 +1,6 @@
 
-const API_URL = "https://study-backend-rose.vercel.app/api";
-const BACKEND_URL = "https://study-backend-rose.vercel.app";
-
+const API_URL = "https://studyhub-kpo3.onrender.com/api";
+const BACKEND_URL = "https://studyhub-kpo3.onrender.com";
 let selectedYear = "";
 let selectedSemester = "";
 let allPapers = [];
@@ -55,7 +54,7 @@ document.getElementById("homeAdminLoginForm").addEventListener("submit", async f
         }
 
         sessionStorage.setItem("adminToken", data.token);
-        window.location.href = "../admin/index.html";
+        window.location.href = "admin/index.html";
     } catch (error) {
         loginMessage.textContent = error.message;
     } finally {
