@@ -20,8 +20,10 @@ router.post("/login", async (req, res) => {
         }
 
         // Find Admin
-        const admin = await Admin.findOne({ username });
-
+        const admin = await Admin.findOne({
+    username: username.trim()
+});
+        console.log("Admin record found:", Boolean(admin));
         if (!admin) {
             return res.status(401).json({
                 message: "Invalid username or password"
