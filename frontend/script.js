@@ -7,6 +7,70 @@ let selectedSemester = "";
 let allPapers = [];
 
 // ======================================
+// ADMIN LOGIN MODAL
+// ======================================
+
+function openAdminLogin() {
+    const modal = document.getElementById("adminLoginModal");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.getElementById("homeAdminUsername").focus();
+}
+
+function closeAdminLogin() {
+    const modal = document.getElementById("adminLoginModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("homeAdminLoginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("homeAdminUsername").value.trim();
+    const password = document.getElementById("homeAdminPassword").value;
+    const loginBtn = document.getElementById("homeAdminLoginBtn");
+    const loginMessage = document.getElementById("homeAdminLoginMessage");
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = "Logging in...";
+    loginMessage.textContent = "";
+
+    try {
+        const response = await fetch(`${API_URL}/admin/login`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Login failed");
+        }
+
+        if (!data.token) {
+            throw new Error("Login token was not received");
+        }
+
+        sessionStorage.setItem("adminToken", data.token);
+        window.location.href = "../admin/index.html";
+    } catch (error) {
+        loginMessage.textContent = error.message;
+    } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Login to Dashboard";
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeAdminLogin();
+    }
+});
+
+// ======================================
 // SHOW PAGE
 // ======================================
 
