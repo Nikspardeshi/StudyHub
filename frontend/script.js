@@ -1,6 +1,6 @@
 
-const API_URL = "https://studyhub-kpo3.onrender.com/api";
-const BACKEND_URL = "https://studyhub-kpo3.onrender.com";
+const API_URL = "https://studyhub-backend-9bkr.onrender.com/api";
+const BACKEND_URL = "https://studyhub-backend-9bkr.onrender.com";
 let selectedYear = "";
 let selectedSemester = "";
 let allPapers = [];

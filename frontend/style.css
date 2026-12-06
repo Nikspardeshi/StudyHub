@@ -493,11 +493,11 @@ body {
     background:
         linear-gradient(
             90deg,
-            #2563eb,
-            #4f46e5
+            #facc15,
+            #eab308
         );
 
-    color: white;
+    color: #172554;
 
     font-size: 21px;
 
@@ -509,7 +509,7 @@ body {
 
     box-shadow:
         0 15px 35px
-        rgba(37, 99, 235, 0.30);
+        rgba(234, 179, 8, 0.30);
 
     transition:
         transform 0.25s ease,
@@ -523,7 +523,7 @@ body {
 
     box-shadow:
         0 20px 45px
-        rgba(37, 99, 235, 0.40);
+        rgba(234, 179, 8, 0.40);
 }
 
 .start-btn:active {

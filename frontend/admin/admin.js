@@ -1,5 +1,5 @@
 
-const API_URL = "https://studyhub-kpo3.onrender.com/api";
+const API_URL = "https://studyhub-backend-9bkr.onrender.com/api";
 
 const loginSection = document.getElementById("loginSection");
 const dashboardSection = document.getElementById("dashboardSection");
